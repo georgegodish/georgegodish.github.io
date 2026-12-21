@@ -54,6 +54,20 @@ for (let y = startYear; y <= now.getUTCFullYear(); y++) {
   contributions += c.contributionCalendar.totalContributions;
 }
 
+// GraphQL puts private activity in a "restricted" bucket and reports 0 commits/PRs for it.
+// The search API counts them when the token can see private repos (STATS_TOKEN with repo scope).
+async function searchCount(path, q) {
+  const res = await fetch(`https://api.github.com/search/${path}?per_page=1&q=${encodeURIComponent(q)}`, {
+    headers: { Authorization: `Bearer ${token}`, "User-Agent": "stats-updater", Accept: "application/vnd.github+json" },
+  });
+  if (!res.ok) throw new Error(`Search HTTP ${res.status}`);
+  return (await res.json()).total_count;
+}
+if (process.env.STATS_TOKEN) {
+  commits = Math.max(commits, await searchCount("commits", `author:${login}`));
+  pullRequests = Math.max(pullRequests, await searchCount("issues", `author:${login} type:pr`));
+}
+
 writeFileSync(
   "stats.json",
   JSON.stringify({ commits, pullRequests, contributions, updated: now.toISOString() }, null, 2) + "\n"
