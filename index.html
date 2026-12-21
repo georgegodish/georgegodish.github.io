@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>George Godish | GitHub activity and delivery process</title>
+<meta name="description" content="How I deliver software with AI-assisted engineering, backed by my GitHub totals.">
+<style>
+  :root {
+    --bg: #0f1419;
+    --card: #171d24;
+    --border: #262e38;
+    --text: #e8edf2;
+    --muted: #94a0ad;
+    --accent: #4cc38a;
+    --tag-bg: #1d2630;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --border: #dfe3e8;
+      --text: #151b22;
+      --muted: #5a6673;
+      --accent: #1a8f5c;
+      --tag-bg: #eef1f4;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  main { width: 100%; max-width: 900px; margin: 0 auto; padding: 72px 32px 120px; }
+  h1 { margin: 0 0 8px; font-size: 2.2rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; }
+  h2 { margin: 96px 0 12px; font-size: 1.55rem; font-weight: 650; letter-spacing: -0.01em; line-height: 1.3; }
+  h3 { margin: 0 0 10px; font-size: 1.2rem; font-weight: 650; line-height: 1.35; }
+  p { margin: 0 0 16px; }
+  .sub { margin: 0 0 12px; color: var(--muted); font-size: 1.05rem; }
+  .lede { color: var(--muted); margin: 0 0 36px; max-width: 70ch; font-size: 1.05rem; }
+  nav { margin: 28px 0 56px; display: flex; gap: 28px; flex-wrap: wrap; font-size: 0.95rem; }
+  nav a { color: var(--accent); text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 24px; }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+  }
+  .num {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .label { margin-top: 10px; color: var(--muted); font-size: 0.98rem; }
+  .foot { margin-top: 20px; color: var(--muted); font-size: 0.88rem; }
+
+  .principles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 40px; margin: 8px 0 24px; }
+  .principle {
+    border-left: 3px solid var(--accent);
+    padding: 6px 0 6px 20px;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.7;
+  }
+  .principle strong { display: block; color: var(--text); margin-bottom: 6px; font-size: 1.05rem; }
+
+  ol.steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 32px; }
+  .step {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 8px 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 32px 30px;
+  }
+  .step .n {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.3;
+  }
+  .step .goal { color: var(--muted); margin-bottom: 18px; }
+  .step ul { margin: 0 0 18px; padding-left: 22px; }
+  .step li { margin-bottom: 12px; padding-left: 4px; }
+  .step li:last-child { margin-bottom: 0; }
+  .out { font-size: 0.95rem; color: var(--muted); margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--border); }
+  .out b { color: var(--text); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 3px 14px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .case {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 28px;
+  }
+  .case ol { margin: 16px 0 20px; padding-left: 24px; }
+  .case li { margin-bottom: 16px; padding-left: 4px; }
+  .case p:last-child { margin-bottom: 0; }
+
+  .proof { margin-top: 0; }
+  .proof p { color: var(--muted); }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    main { padding: 40px 20px 80px; }
+    h2 { margin-top: 72px; }
+    .principles { grid-template-columns: 1fr; gap: 24px; }
+    .step { grid-template-columns: 1fr; padding: 24px 22px; }
+    .case { padding: 24px 22px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>George Godish</h1>
+  <p class="sub">Senior software engineer and engineering manager</p>
+
+  <nav aria-label="Sections">
+    <a href="#activity">GitHub activity</a>
+    <a href="#process">Delivery process</a>
+    <a href="#example">Worked example</a>
+  </nav>
+
+  <h2 id="activity" style="margin-top:0">GitHub activity</h2>
+  <section class="grid" aria-label="GitHub statistics">
+    <div class="stat"><div class="num" data-stat="commits">&mdash;</div><div class="label">Commits</div></div>
+    <div class="stat"><div class="num" data-stat="pullRequests">&mdash;</div><div class="label">Pull requests</div></div>
+    <div class="stat"><div class="num" data-stat="contributions">&mdash;</div><div class="label">Total contributions</div></div>
+  </section>
+  <p class="foot" data-foot>Loading&hellip;</p>
+
+  <h2 id="process">How I deliver</h2>
+  <p class="lede">
+    I treat AI as part of the delivery system, not a shortcut around it. Engineering has always been about
+    solving problems for me, not about any one language or platform, and the process below is how I turn a
+    problem into shipped, reviewed, maintainable software, quickly. The totals above are what that process produces over time.
+  </p>
+
+  <div class="principles">
+    <div class="principle"><strong>Understand the workflow first</strong>I map how work already moves before adding automation to it, so AI removes friction instead of adding it.</div>
+    <div class="principle"><strong>Specs before code</strong>Agents are fast, so the quality of the plan matters more, not less. I write down intent before anything is built.</div>
+    <div class="principle"><strong>Automate the checks, keep the judgment</strong>Machines review every change first. People still own the decision to merge and ship.</div>
+    <div class="principle"><strong>Make it repeatable</strong>If I do something twice, it becomes a standard, a skill, a persona, or a scheduled job.</div>
+  </div>
+
+  <ol class="steps">
+
+    <li class="step">
+      <div class="n">01</div>
+      <div>
+        <h3>Intake and grooming</h3>
+        <p class="goal">Goal: nothing starts until the team agrees on what &ldquo;done&rdquo; means.</p>
+        <ul>
+          <li>Every piece of work is a ticket in the team&rsquo;s project tracker, moving through a clear lifecycle: Groomed, Dev Ready, In Dev, In Peer Review, Completed.</li>
+          <li>We work in two-week sprints. In sprint planning the team grooms, discusses, and points upcoming tickets together.</li>
+          <li>I care about clarity before code, because an agent will happily build the wrong thing very fast.</li>
+        </ul>
+        <p class="out"><b>Output:</b> a pointed, discussed ticket that is ready for development.</p>
+        <div class="tags"><span class="tag">ClickUp</span><span class="tag">Two-week sprints</span><span class="tag">Pointing</span></div>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="n">02</div>
+      <div>
+        <h3>Prioritize</h3>
+        <p class="goal">Goal: protect the team from urgent work being buried under planned work.</p>
+        <ul>
+          <li>Once a sprint begins, time-sensitive work such as bug fixes goes first.</li>
+          <li>Planned tickets follow once the urgent work is handled.</li>
+        </ul>
+        <p class="out"><b>Output:</b> an ordered queue for the sprint.</p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="n">03</div>
+      <div>
+        <h3>Spec the work</h3>
+        <p class="goal">Goal: turn a ticket into a written plan that a human can review before any code exists.</p>
+        <ul>
+          <li>I pull the ticket into Claude and generate a feature spec: behavior, edge cases, affected components, and open questions.</li>
+          <li>I read and correct the spec. Fixing a paragraph is far cheaper than fixing a pull request.</li>
+          <li>Where it helps, I add a rapid UI prototype and generated documentation so stakeholders can react to something real.</li>
+        </ul>
+        <p class="out"><b>Output:</b> a reviewed spec and, for larger work, a prototype.</p>
+        <div class="tags"><span class="tag">Claude Code</span><span class="tag">Feature specs</span><span class="tag">Rapid prototyping</span></div>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="n">04</div>
+      <div>
+        <h3>Prepare the context</h3>
+        <p class="goal">Goal: make the agent behave like a teammate who already knows our standards.</p>
+        <ul>
+          <li>Each project carries its own CLAUDE.md with conventions, architecture notes, build and test commands, and things not to do.</li>
+          <li>I use specialist personas for different jobs, such as backend, frontend, and DevOps, so each agent starts with the right mindset and constraints.</li>
+          <li>Repeatable procedures are captured as skills, including a test-first workflow that adapts to whatever language a project uses.</li>
+        </ul>
+        <p class="out"><b>Output:</b> agents that follow the same standards a new engineer would be onboarded to.</p>
+        <div class="tags"><span class="tag">CLAUDE.md</span><span class="tag">Personas</span><span class="tag">Skills</span></div>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="n">05</div>
+      <div>
+        <h3>Build in parallel</h3>
+        <p class="goal">Goal: finish independent pieces of work at the same time without them colliding.</p>
+        <ul>
+          <li>Git worktrees give each workstream its own checkout, so I can run several Claude Code sessions across multiple repositories at once.</li>
+          <li>I design subagent-driven workflows that split work by role, so exploration, implementation, and verification are separate concerns.</li>
+          <li>I keep changes focused so every pull request is easy to read and to roll back.</li>
+          <li>I favor test-first development, and the workflow carries across languages and frameworks.</li>
+        </ul>
+        <p class="out"><b>Output:</b> focused, spec-aligned branches ready for review.</p>
+        <div class="tags"><span class="tag">Git worktrees</span><span class="tag">Subagents</span><span class="tag">TDD</span></div>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="n">06</div>
+      <div>
+        <h3>Review in two layers</h3>
+        <p class="goal">Goal: catch mechanical problems automatically so human reviewers spend their time on design.</p>
+        <ul>
+          <li>An automated pull request review runs first. I built a GitHub Actions workflow that uses Claude as the reviewer and comments on each change.</li>
+          <li>Then the ticket moves to In Peer Review and a teammate reviews it. Their feedback is the final word, not the machine&rsquo;s.</li>
+        </ul>
+        <p class="out"><b>Output:</b> a change that has been checked by both automation and a person.</p>
+        <div class="tags"><span class="tag">GitHub Actions</span><span class="tag">Claude PR review</span><span class="tag">Peer review</span></div>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="n">07</div>
+      <div>
+        <h3>Ship and verify</h3>
+        <p class="goal">Goal: work counts as finished when it is live and behaving, not when the code is merged.</p>
+        <ul>
+          <li>Reviewed work is merged and released through the team&rsquo;s normal delivery pipeline, whatever the platform underneath.</li>
+          <li>The ticket moves to Completed once it is shipped, and any follow-up it exposes becomes a new, groomed ticket.</li>
+        </ul>
+        <p class="out"><b>Output:</b> software in production and a ticket history that explains why.</p>
+      </div>
+    </li>
+
+    <li class="step">
+      <div class="n">08</div>
+      <div>
+        <h3>Automate and share</h3>
+        <p class="goal">Goal: turn what worked once into something the whole team benefits from.</p>
+        <ul>
+          <li>Recurring chores run as scheduled tasks, such as periodic checks and status sweeps, instead of depending on my memory.</li>
+          <li>I build internal tooling that connects agents to the systems engineers already use, so the team gets leverage, not just me.</li>
+          <li>I demo what I build, including proofs of concept presented company-wide, and I help other engineers adopt the workflow.</li>
+        </ul>
+        <p class="out"><b>Output:</b> shared tools, shared habits, and a process that improves with each cycle.</p>
+        <div class="tags"><span class="tag">Scheduled tasks</span><span class="tag">MCP servers</span><span class="tag">Internal tooling</span><span class="tag">Enablement</span></div>
+      </div>
+    </li>
+  </ol>
+
+  <h2 id="example">The process in action</h2>
+  <div class="case">
+    <h3>From idea to production in about a month</h3>
+    <p>One initiative shows the whole loop, with each stage building on the one before it.</p>
+    <ol>
+      <li><strong>Document the platform.</strong> I produced API documentation covering 37 APIs and roughly 2,400 endpoints, so the entire surface area was written down in one place.</li>
+      <li><strong>Make it usable by agents.</strong> I built an engineering MCP server on top of that documentation, giving engineers&rsquo; Claude agents direct access to those services.</li>
+      <li><strong>Put it in front of everyone.</strong> Building on both, I released an internal assistant that gives colleagues a fast way to get the answers they need for our clients.</li>
+    </ol>
+    <p>Planning to production took about a month, which is only possible when the spec, review, and automation steps above are already in place.</p>
+  </div>
+
+  <section class="proof" aria-label="Totals">
+    <h2>What it adds up to</h2>
+    <p>A process only matters if it produces. These are my lifetime GitHub totals.</p>
+    <div class="grid">
+      <div class="stat"><div class="num" data-stat="commits">&mdash;</div><div class="label">Commits</div></div>
+      <div class="stat"><div class="num" data-stat="pullRequests">&mdash;</div><div class="label">Pull requests</div></div>
+      <div class="stat"><div class="num" data-stat="contributions">&mdash;</div><div class="label">Total contributions</div></div>
+    </div>
+    <p class="foot" data-foot>Loading&hellip;</p>
+  </section>
+
+  <noscript><p class="foot">Enable JavaScript to see the live numbers.</p></noscript>
+</main>
+
+<script>
+(function () {
+  var fmt = function (n) {
+    return typeof n === "number" ? n.toLocaleString("en-US") : "\u2014";
+  };
+  var setAll = function (selector, text) {
+    document.querySelectorAll(selector).forEach(function (el) { el.textContent = text; });
+  };
+  fetch("stats.json", { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (s) {
+      setAll('[data-stat="commits"]', fmt(s.commits));
+      setAll('[data-stat="pullRequests"]', fmt(s.pullRequests));
+      setAll('[data-stat="contributions"]', fmt(s.contributions));
+      if (s.updated) {
+        var d = new Date(s.updated);
+        setAll("[data-foot]", "Lifetime totals, last updated " +
+          d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) + ".");
+      } else {
+        setAll("[data-foot]", "Stats will appear after the first scheduled update.");
+      }
+    })
+    .catch(function () {
+      setAll("[data-foot]", location.protocol === "file:"
+        ? "Live numbers load once the site is hosted; browsers block them when a file is opened from disk."
+        : "Stats are unavailable right now.");
+    });
+})();
+</script>
+</body>
+</html>
